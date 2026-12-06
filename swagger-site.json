@@ -1,0 +1,1695 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/blogs": {
+      "get": {
+        "description": "Get all published blogs for public site",
+        "operationId": "site-get-all-blogs",
+        "parameters": [
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search by title or excerpt",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "Filter by Category Slug or ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "description": "Page number (optional)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Items per page (optional)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        },
+        "summary": "site-get-all-blogs",
+        "tags": [
+          "Site - Blogs"
+        ]
+      }
+    },
+    "/api/v1/blogs/{slugOrId}": {
+      "get": {
+        "description": "Get a single published blog by slug or ID",
+        "operationId": "site-get-blog-by-slug",
+        "parameters": [
+          {
+            "name": "slugOrId",
+            "required": true,
+            "in": "path",
+            "description": "Blog slug or UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "site-get-blog-by-slug",
+        "tags": [
+          "Site - Blogs"
+        ]
+      }
+    },
+    "/api/v1/pages": {
+      "get": {
+        "description": "Get all published legal/static pages",
+        "operationId": "site-get-all-pages",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LegalPage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "site-get-all-pages",
+        "tags": [
+          "Site - Pages"
+        ]
+      }
+    },
+    "/api/v1/pages/{slugOrId}": {
+      "get": {
+        "description": "Get a single published page by slug or ID",
+        "operationId": "site-get-page-by-slug",
+        "parameters": [
+          {
+            "name": "slugOrId",
+            "required": true,
+            "in": "path",
+            "description": "Page slug (e.g. privacy-policy) or UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegalPage"
+                }
+              }
+            }
+          }
+        },
+        "summary": "site-get-page-by-slug",
+        "tags": [
+          "Site - Pages"
+        ]
+      }
+    },
+    "/api/v1/faqs": {
+      "get": {
+        "description": "Get all active FAQs for public site",
+        "operationId": "site-get-all-faqs",
+        "parameters": [
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "Filter by FAQ category (e.g. general)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search question or answer",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Faq"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "site-get-all-faqs",
+        "tags": [
+          "Site - FAQs"
+        ]
+      }
+    },
+    "/api/v1/faqs/{id}": {
+      "get": {
+        "description": "Get a single active FAQ by ID",
+        "operationId": "site-get-faq-by-id",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "FAQ UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Faq"
+                }
+              }
+            }
+          }
+        },
+        "summary": "site-get-faq-by-id",
+        "tags": [
+          "Site - FAQs"
+        ]
+      }
+    },
+    "/api/v1/categories": {
+      "get": {
+        "description": "Get all active categories for public site",
+        "operationId": "site-get-all-categories",
+        "parameters": [
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "Filter by category type slug or UUID (e.g. blogs)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "parent_id",
+            "required": false,
+            "in": "query",
+            "description": "Filter by parent category UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Category"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "site-get-all-categories",
+        "tags": [
+          "Site - Categories"
+        ]
+      }
+    },
+    "/api/v1/categories/{slugOrId}": {
+      "get": {
+        "description": "Get a single active category by slug or ID",
+        "operationId": "site-get-category-by-slug",
+        "parameters": [
+          {
+            "name": "slugOrId",
+            "required": true,
+            "in": "path",
+            "description": "Category slug or UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Category"
+                }
+              }
+            }
+          }
+        },
+        "summary": "site-get-category-by-slug",
+        "tags": [
+          "Site - Categories"
+        ]
+      }
+    },
+    "/api/v1/category-types": {
+      "get": {
+        "description": "Get all active category types for public site",
+        "operationId": "site-get-all-category-types",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CategoryType"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "site-get-all-category-types",
+        "tags": [
+          "Site - Category Types"
+        ]
+      }
+    },
+    "/api/v1/category-types/{slugOrId}": {
+      "get": {
+        "description": "Get a single active category type by slug or ID with its active categories",
+        "operationId": "site-get-category-type-by-slug",
+        "parameters": [
+          {
+            "name": "slugOrId",
+            "required": true,
+            "in": "path",
+            "description": "Category Type slug (e.g. blogs) or UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryType"
+                }
+              }
+            }
+          }
+        },
+        "summary": "site-get-category-type-by-slug",
+        "tags": [
+          "Site - Category Types"
+        ]
+      }
+    },
+    "/api/v1/products": {
+      "get": {
+        "description": "Get all active products for public site",
+        "operationId": "site-get-all-products",
+        "parameters": [
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search by product name or description",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "Category slug or ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Product"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "site-get-all-products",
+        "tags": [
+          "Site - Products"
+        ]
+      }
+    },
+    "/api/v1/products/{idOrSlug}": {
+      "get": {
+        "description": "Get a single active product by ID or slug",
+        "operationId": "site-get-product-by-id-or-slug",
+        "parameters": [
+          {
+            "name": "idOrSlug",
+            "required": true,
+            "in": "path",
+            "description": "Product ID or Slug",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          }
+        },
+        "summary": "site-get-product-by-id-or-slug",
+        "tags": [
+          "Site - Products"
+        ]
+      }
+    },
+    "/api/v1/services": {
+      "get": {
+        "description": "Get all active services for public site",
+        "operationId": "site-get-all-services",
+        "parameters": [
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Search by service title or description",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "Category slug or ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ServiceEntity"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "site-get-all-services",
+        "tags": [
+          "Site - Services"
+        ]
+      }
+    },
+    "/api/v1/services/{idOrSlug}": {
+      "get": {
+        "description": "Get a single active service by ID or slug",
+        "operationId": "site-get-service-by-id-or-slug",
+        "parameters": [
+          {
+            "name": "idOrSlug",
+            "required": true,
+            "in": "path",
+            "description": "Service ID or Slug",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceEntity"
+                }
+              }
+            }
+          }
+        },
+        "summary": "site-get-service-by-id-or-slug",
+        "tags": [
+          "Site - Services"
+        ]
+      }
+    },
+    "/api/v1/settings": {
+      "get": {
+        "description": "Get public website settings (site name, logo, social links, SEO)",
+        "operationId": "site-get-public-settings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "site-get-public-settings",
+        "tags": [
+          "Site - Settings"
+        ]
+      }
+    },
+    "/api/v1/site/careers": {
+      "get": {
+        "operationId": "get-all-published-jobs",
+        "parameters": [
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "department",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "job_type",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "workplace_type",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "get-all-published-jobs",
+        "tags": [
+          "Site - Careers"
+        ]
+      }
+    },
+    "/api/v1/site/careers/{slug}": {
+      "get": {
+        "operationId": "get-published-job-by-slug",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          }
+        },
+        "summary": "get-published-job-by-slug",
+        "tags": [
+          "Site - Careers"
+        ]
+      }
+    },
+    "/api/v1/site/careers/{id}/apply": {
+      "post": {
+        "operationId": "apply-for-job",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplyJobDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "apply-for-job",
+        "tags": [
+          "Site - Careers"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Apearix Public Site API",
+    "description": "Lightweight REST endpoints consumed by the public web application",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "Site - Blogs",
+      "description": "Public blog listings and articles"
+    },
+    {
+      "name": "Site - Category Types",
+      "description": "Public taxonomy domains"
+    },
+    {
+      "name": "Site - Categories",
+      "description": "Public hierarchical categories"
+    },
+    {
+      "name": "Site - FAQs",
+      "description": "Public FAQ knowledge base"
+    },
+    {
+      "name": "Site - Pages",
+      "description": "Public legal, terms, and custom pages"
+    },
+    {
+      "name": "Site - Products",
+      "description": "Public product catalog"
+    },
+    {
+      "name": "Site - Services",
+      "description": "Public services listings"
+    },
+    {
+      "name": "Site - Settings",
+      "description": "Public contact and configuration"
+    }
+  ],
+  "servers": [],
+  "components": {
+    "schemas": {
+      "Role": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "users": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/User"
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deleted_at": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "name",
+          "slug",
+          "description",
+          "users",
+          "id",
+          "created_at",
+          "updated_at",
+          "deleted_at"
+        ]
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "first_name": {
+            "type": "string"
+          },
+          "last_name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "avatar": {
+            "type": "string"
+          },
+          "dob": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "inactive",
+              "suspended",
+              "blocked"
+            ],
+            "type": "string"
+          },
+          "last_login_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "role_id": {
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "id": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deleted_at": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "first_name",
+          "last_name",
+          "email",
+          "phone",
+          "password",
+          "avatar",
+          "dob",
+          "status",
+          "last_login_at",
+          "role_id",
+          "role",
+          "id",
+          "created_at",
+          "updated_at",
+          "deleted_at"
+        ]
+      },
+      "LegalPage": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "published",
+              "archived"
+            ],
+            "type": "string"
+          },
+          "updated_by_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "updated_by": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/User"
+              }
+            ]
+          },
+          "meta_title": {
+            "type": "string"
+          },
+          "meta_description": {
+            "type": "string"
+          },
+          "published_at": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "id": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deleted_at": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "title",
+          "slug",
+          "content",
+          "status",
+          "updated_by_id",
+          "updated_by",
+          "meta_title",
+          "meta_description",
+          "published_at",
+          "id",
+          "created_at",
+          "updated_at",
+          "deleted_at"
+        ]
+      },
+      "CategoryType": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deleted_at": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "name",
+          "slug",
+          "description",
+          "is_active",
+          "categories",
+          "id",
+          "created_at",
+          "updated_at",
+          "deleted_at"
+        ]
+      },
+      "Faq": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "category_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "category": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Category"
+              }
+            ]
+          },
+          "order": {
+            "type": "number"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deleted_at": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "question",
+          "answer",
+          "category_id",
+          "category",
+          "order",
+          "is_active",
+          "id",
+          "created_at",
+          "updated_at",
+          "deleted_at"
+        ]
+      },
+      "Blog": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "is_manual_slug": {
+            "type": "boolean"
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "featured_image": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "published",
+              "archived"
+            ],
+            "type": "string"
+          },
+          "category_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "category": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Category"
+              }
+            ]
+          },
+          "author_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "author": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/User"
+              }
+            ]
+          },
+          "published_at": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "meta_title": {
+            "type": "string"
+          },
+          "meta_description": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deleted_at": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "title",
+          "slug",
+          "is_manual_slug",
+          "excerpt",
+          "content",
+          "featured_image",
+          "status",
+          "category_id",
+          "category",
+          "author_id",
+          "author",
+          "published_at",
+          "meta_title",
+          "meta_description",
+          "canonical_url",
+          "id",
+          "created_at",
+          "updated_at",
+          "deleted_at"
+        ]
+      },
+      "Product": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "image_or_thumbnail": {
+            "type": "string"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "category_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "category": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Category"
+              }
+            ]
+          },
+          "meta_title": {
+            "type": "string"
+          },
+          "meta_description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deleted_at": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "name",
+          "slug",
+          "description",
+          "price",
+          "sku",
+          "image_or_thumbnail",
+          "is_active",
+          "category_id",
+          "category",
+          "meta_title",
+          "meta_description",
+          "id",
+          "created_at",
+          "updated_at",
+          "deleted_at"
+        ]
+      },
+      "ServiceEntity": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "featured_image": {
+            "type": "string"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "category_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "category": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Category"
+              }
+            ]
+          },
+          "meta_title": {
+            "type": "string"
+          },
+          "meta_description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deleted_at": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "title",
+          "slug",
+          "description",
+          "icon",
+          "featured_image",
+          "is_active",
+          "category_id",
+          "category",
+          "meta_title",
+          "meta_description",
+          "id",
+          "created_at",
+          "updated_at",
+          "deleted_at"
+        ]
+      },
+      "Category": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "icon_or_image": {
+            "type": "string"
+          },
+          "order": {
+            "type": "number"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "category_type_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "category_type": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CategoryType"
+              }
+            ]
+          },
+          "parent_id": {
+            "type": "string",
+            "nullable": true
+          },
+          "parent": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Category"
+              }
+            ]
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            }
+          },
+          "faqs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Faq"
+            }
+          },
+          "blogs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Blog"
+            }
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Product"
+            }
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServiceEntity"
+            }
+          },
+          "meta_title": {
+            "type": "string"
+          },
+          "meta_description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deleted_at": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "name",
+          "slug",
+          "description",
+          "icon_or_image",
+          "order",
+          "is_active",
+          "category_type_id",
+          "category_type",
+          "parent_id",
+          "parent",
+          "children",
+          "faqs",
+          "blogs",
+          "products",
+          "services",
+          "meta_title",
+          "meta_description",
+          "id",
+          "created_at",
+          "updated_at",
+          "deleted_at"
+        ]
+      },
+      "Job": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "department": {
+            "type": "string"
+          },
+          "job_type": {
+            "enum": [
+              "Full-Time",
+              "Part-Time",
+              "Contract",
+              "Internship"
+            ],
+            "type": "string"
+          },
+          "workplace_type": {
+            "enum": [
+              "Remote",
+              "Hybrid",
+              "On-Site"
+            ],
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "experience_level": {
+            "type": "string"
+          },
+          "salary_min": {
+            "type": "number",
+            "nullable": true
+          },
+          "salary_max": {
+            "type": "number",
+            "nullable": true
+          },
+          "salary_currency": {
+            "type": "string"
+          },
+          "is_salary_disclosed": {
+            "type": "boolean"
+          },
+          "overview": {
+            "type": "string"
+          },
+          "responsibilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "benefits": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "published",
+              "closed",
+              "archived"
+            ],
+            "type": "string"
+          },
+          "is_featured": {
+            "type": "boolean"
+          },
+          "order": {
+            "type": "number"
+          },
+          "views_count": {
+            "type": "number"
+          },
+          "deadline": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "applications": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JobApplication"
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deleted_at": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "title",
+          "slug",
+          "department",
+          "job_type",
+          "workplace_type",
+          "location",
+          "experience_level",
+          "salary_min",
+          "salary_max",
+          "salary_currency",
+          "is_salary_disclosed",
+          "overview",
+          "responsibilities",
+          "requirements",
+          "benefits",
+          "status",
+          "is_featured",
+          "order",
+          "views_count",
+          "deadline",
+          "applications",
+          "id",
+          "created_at",
+          "updated_at",
+          "deleted_at"
+        ]
+      },
+      "JobApplication": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "job": {
+            "$ref": "#/components/schemas/Job"
+          },
+          "first_name": {
+            "type": "string"
+          },
+          "last_name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "resume_url": {
+            "type": "string"
+          },
+          "resume_filename": {
+            "type": "string"
+          },
+          "portfolio_url": {
+            "type": "string"
+          },
+          "linkedin_url": {
+            "type": "string"
+          },
+          "github_url": {
+            "type": "string"
+          },
+          "cover_letter": {
+            "type": "string"
+          },
+          "current_ctc": {
+            "type": "string"
+          },
+          "expected_ctc": {
+            "type": "string"
+          },
+          "notice_period": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "applied",
+              "reviewing",
+              "shortlisted",
+              "interviewing",
+              "offered",
+              "hired",
+              "rejected"
+            ],
+            "type": "string"
+          },
+          "rating": {
+            "type": "number"
+          },
+          "admin_notes": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deleted_at": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "job_id",
+          "job",
+          "first_name",
+          "last_name",
+          "email",
+          "phone",
+          "resume_url",
+          "resume_filename",
+          "portfolio_url",
+          "linkedin_url",
+          "github_url",
+          "cover_letter",
+          "current_ctc",
+          "expected_ctc",
+          "notice_period",
+          "status",
+          "rating",
+          "admin_notes",
+          "id",
+          "created_at",
+          "updated_at",
+          "deleted_at"
+        ]
+      },
+      "ApplyJobDto": {
+        "type": "object",
+        "properties": {
+          "first_name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "last_name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 160,
+            "format": "email"
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 50
+          },
+          "portfolio_url": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "linkedin_url": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "github_url": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "cover_letter": {
+            "type": "string"
+          },
+          "current_ctc": {
+            "type": "string",
+            "maxLength": 50
+          },
+          "expected_ctc": {
+            "type": "string",
+            "maxLength": 50
+          },
+          "notice_period": {
+            "type": "string",
+            "maxLength": 50
+          }
+        },
+        "required": [
+          "first_name",
+          "last_name",
+          "email"
+        ]
+      }
+    }
+  }
+}
